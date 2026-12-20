@@ -18,7 +18,7 @@ test('создание, сохранение после обновления, и
     await page.getByLabel('Статус', {exact:true}).selectOption('closed');
     await page.getByRole('button', {name:'Сохранить заявку'}).click();
     await expect(page.locator('.page-heading .badge')).toHaveText('Закрыта');
-    await expect(page.locator('.timeline')).toContainText('Статус: Новая → Закрыта');
+    await expect(page.locator('.timeline')).toContainText('Статус: Новая -> Закрыта');
     await page.getByRole('button', {name:'Удалить заявку', exact:true}).click();
     await page.getByRole('button', {name:'Подтвердить удаление'}).click();
     await expect(page).toHaveURL(/\/tickets$/);
